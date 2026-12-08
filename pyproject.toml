@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sfref"
+version = "0.1.0"
+description = "Tested reference for Claude Code session JSONL record types, with a counts-only validator and census"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+dependencies = []
+
+[project.scripts]
+sfref = "sfref.cli:main"
+
+[tool.setuptools]
+packages = ["sfref"]

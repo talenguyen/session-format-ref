@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Permissive: unknown fields allowed. Unknown discriminator values match no branch; treat as drift.",
+  "oneOf": [
+    {
+      "additionalProperties": true,
+      "properties": {
+        "subtype": {
+          "const": "init"
+        }
+      },
+      "required": [
+        "subtype"
+      ],
+      "title": "init",
+      "type": "object"
+    },
+    {
+      "additionalProperties": true,
+      "properties": {
+        "durationMs": {
+          "type": "integer"
+        },
+        "subtype": {
+          "const": "turn_duration"
+        }
+      },
+      "required": [
+        "subtype"
+      ],
+      "title": "turn_duration",
+      "type": "object"
+    },
+    {
+      "additionalProperties": true,
+      "properties": {
+        "content": {
+          "type": "string"
+        },
+        "subtype": {
+          "const": "local_command"
+        }
+      },
+      "required": [
+        "subtype"
+      ],
+      "title": "local_command",
+      "type": "object"
+    },
+    {
+      "additionalProperties": true,
+      "properties": {
+        "hasOutput": {
+          "type": "boolean"
+        },
+        "hookErrors": {
+          "type": "array"
+        },
+        "hookInfos": {
+          "type": "array"
+        },
+        "preventedContinuation": {
+          "type": "boolean"
+        },
+        "subtype": {
+          "const": "stop_hook_summary"
+        }
+      },
+      "required": [
+        "subtype"
+      ],
+      "title": "stop_hook_summary",
+      "type": "object"
+    },
+    {
+      "additionalProperties": true,
+      "properties": {
+        "compactMetadata": {
+          "type": "object"
+        },
+        "logicalParentUuid": {
+          "type": "string"
+        },
+        "subtype": {
+          "const": "compact_boundary"
+        }
+      },
+      "required": [
+        "subtype"
+      ],
+      "title": "compact_boundary",
+      "type": "object"
+    }
+  ],
+  "title": "Claude Code session record: system-subtype"
+}

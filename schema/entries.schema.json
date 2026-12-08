@@ -1,0 +1,526 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Permissive: unknown fields allowed. Unknown discriminator values match no branch; treat as drift.",
+  "oneOf": [
+    {
+      "additionalProperties": true,
+      "properties": {
+        "agentId": {
+          "type": "string"
+        },
+        "cwd": {
+          "type": "string"
+        },
+        "gitBranch": {
+          "type": "string"
+        },
+        "isCompactSummary": {
+          "type": "boolean"
+        },
+        "isMeta": {
+          "type": "boolean"
+        },
+        "isSidechain": {
+          "type": "boolean"
+        },
+        "message": {
+          "type": "object"
+        },
+        "parentUuid": {},
+        "sessionId": {
+          "type": "string"
+        },
+        "sourceToolAssistantUUID": {
+          "type": "string"
+        },
+        "sourceToolUseID": {
+          "type": "string"
+        },
+        "timestamp": {
+          "type": "string"
+        },
+        "toolUseResult": {},
+        "type": {
+          "const": "user"
+        },
+        "userType": {
+          "type": "string"
+        },
+        "uuid": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "message",
+        "type"
+      ],
+      "title": "user",
+      "type": "object"
+    },
+    {
+      "additionalProperties": true,
+      "properties": {
+        "agentId": {
+          "type": "string"
+        },
+        "cwd": {
+          "type": "string"
+        },
+        "gitBranch": {
+          "type": "string"
+        },
+        "isSidechain": {
+          "type": "boolean"
+        },
+        "message": {
+          "type": "object"
+        },
+        "parentUuid": {},
+        "requestId": {
+          "type": "string"
+        },
+        "sessionId": {
+          "type": "string"
+        },
+        "timestamp": {
+          "type": "string"
+        },
+        "type": {
+          "const": "assistant"
+        },
+        "userType": {
+          "type": "string"
+        },
+        "uuid": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "message",
+        "type"
+      ],
+      "title": "assistant",
+      "type": "object"
+    },
+    {
+      "additionalProperties": true,
+      "properties": {
+        "agentId": {
+          "type": "string"
+        },
+        "content": {
+          "type": "string"
+        },
+        "cwd": {
+          "type": "string"
+        },
+        "durationMs": {
+          "type": "integer"
+        },
+        "gitBranch": {
+          "type": "string"
+        },
+        "isMeta": {
+          "type": "boolean"
+        },
+        "isSidechain": {
+          "type": "boolean"
+        },
+        "level": {
+          "type": "string"
+        },
+        "parentUuid": {},
+        "sessionId": {
+          "type": "string"
+        },
+        "subtype": {
+          "type": "string"
+        },
+        "timestamp": {
+          "type": "string"
+        },
+        "type": {
+          "const": "system"
+        },
+        "userType": {
+          "type": "string"
+        },
+        "uuid": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "title": "system",
+      "type": "object"
+    },
+    {
+      "additionalProperties": true,
+      "properties": {
+        "leafUuid": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "type": {
+          "const": "summary"
+        }
+      },
+      "required": [
+        "leafUuid",
+        "summary",
+        "type"
+      ],
+      "title": "summary",
+      "type": "object"
+    },
+    {
+      "additionalProperties": true,
+      "properties": {
+        "aiTitle": {
+          "type": "string"
+        },
+        "sessionId": {
+          "type": "string"
+        },
+        "type": {
+          "const": "ai-title"
+        }
+      },
+      "required": [
+        "aiTitle",
+        "sessionId",
+        "type"
+      ],
+      "title": "ai-title",
+      "type": "object"
+    },
+    {
+      "additionalProperties": true,
+      "properties": {
+        "customTitle": {
+          "type": "string"
+        },
+        "sessionId": {
+          "type": "string"
+        },
+        "type": {
+          "const": "custom-title"
+        }
+      },
+      "required": [
+        "customTitle",
+        "sessionId",
+        "type"
+      ],
+      "title": "custom-title",
+      "type": "object"
+    },
+    {
+      "additionalProperties": true,
+      "properties": {
+        "agentName": {
+          "type": "string"
+        },
+        "sessionId": {
+          "type": "string"
+        },
+        "type": {
+          "const": "agent-name"
+        }
+      },
+      "required": [
+        "agentName",
+        "sessionId",
+        "type"
+      ],
+      "title": "agent-name",
+      "type": "object"
+    },
+    {
+      "additionalProperties": true,
+      "properties": {
+        "type": {
+          "const": "agent-setting"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "title": "agent-setting",
+      "type": "object"
+    },
+    {
+      "additionalProperties": true,
+      "properties": {
+        "lastPrompt": {
+          "type": "string"
+        },
+        "sessionId": {
+          "type": "string"
+        },
+        "timestamp": {
+          "type": "string"
+        },
+        "type": {
+          "const": "last-prompt"
+        }
+      },
+      "required": [
+        "lastPrompt",
+        "type"
+      ],
+      "title": "last-prompt",
+      "type": "object"
+    },
+    {
+      "additionalProperties": true,
+      "properties": {
+        "permissionMode": {
+          "type": "string"
+        },
+        "sessionId": {
+          "type": "string"
+        },
+        "type": {
+          "const": "permission-mode"
+        }
+      },
+      "required": [
+        "permissionMode",
+        "sessionId",
+        "type"
+      ],
+      "title": "permission-mode",
+      "type": "object"
+    },
+    {
+      "additionalProperties": true,
+      "properties": {
+        "content": {
+          "type": "string"
+        },
+        "operation": {
+          "type": "string"
+        },
+        "sessionId": {
+          "type": "string"
+        },
+        "timestamp": {
+          "type": "string"
+        },
+        "type": {
+          "const": "queue-operation"
+        }
+      },
+      "required": [
+        "operation",
+        "type"
+      ],
+      "title": "queue-operation",
+      "type": "object"
+    },
+    {
+      "additionalProperties": true,
+      "properties": {
+        "isSnapshotUpdate": {
+          "type": "boolean"
+        },
+        "messageId": {
+          "type": "string"
+        },
+        "snapshot": {
+          "type": "object"
+        },
+        "type": {
+          "const": "file-history-snapshot"
+        }
+      },
+      "required": [
+        "messageId",
+        "snapshot",
+        "type"
+      ],
+      "title": "file-history-snapshot",
+      "type": "object"
+    },
+    {
+      "additionalProperties": true,
+      "properties": {
+        "agentId": {
+          "type": "string"
+        },
+        "cwd": {
+          "type": "string"
+        },
+        "data": {
+          "type": "object"
+        },
+        "gitBranch": {
+          "type": "string"
+        },
+        "isSidechain": {
+          "type": "boolean"
+        },
+        "parentToolUseID": {
+          "type": "string"
+        },
+        "parentUuid": {},
+        "sessionId": {
+          "type": "string"
+        },
+        "timestamp": {
+          "type": "string"
+        },
+        "toolUseID": {
+          "type": "string"
+        },
+        "type": {
+          "const": "progress"
+        },
+        "userType": {
+          "type": "string"
+        },
+        "uuid": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "title": "progress",
+      "type": "object"
+    },
+    {
+      "additionalProperties": true,
+      "properties": {
+        "agentId": {
+          "type": "string"
+        },
+        "attachment": {
+          "type": "object"
+        },
+        "cwd": {
+          "type": "string"
+        },
+        "gitBranch": {
+          "type": "string"
+        },
+        "isSidechain": {
+          "type": "boolean"
+        },
+        "parentUuid": {},
+        "sessionId": {
+          "type": "string"
+        },
+        "timestamp": {
+          "type": "string"
+        },
+        "type": {
+          "const": "attachment"
+        },
+        "userType": {
+          "type": "string"
+        },
+        "uuid": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "attachment",
+        "type"
+      ],
+      "title": "attachment",
+      "type": "object"
+    },
+    {
+      "additionalProperties": true,
+      "properties": {
+        "prNumber": {
+          "type": "integer"
+        },
+        "prRepository": {
+          "type": "string"
+        },
+        "prUrl": {
+          "type": "string"
+        },
+        "sessionId": {
+          "type": "string"
+        },
+        "timestamp": {
+          "type": "string"
+        },
+        "type": {
+          "const": "pr-link"
+        }
+      },
+      "required": [
+        "prNumber",
+        "prRepository",
+        "prUrl",
+        "type"
+      ],
+      "title": "pr-link",
+      "type": "object"
+    },
+    {
+      "additionalProperties": true,
+      "properties": {
+        "sessionId": {
+          "type": "string"
+        },
+        "type": {
+          "const": "worktree-state"
+        },
+        "worktreeSession": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "type",
+        "worktreeSession"
+      ],
+      "title": "worktree-state",
+      "type": "object"
+    },
+    {
+      "additionalProperties": true,
+      "properties": {
+        "hasUnknownModelCost": {
+          "type": "boolean"
+        },
+        "modelUsage": {
+          "type": "object"
+        },
+        "totalCostUSD": {},
+        "type": {
+          "const": "cost-state"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "title": "cost-state",
+      "type": "object"
+    }
+  ],
+  "title": "Claude Code session record: entry"
+}

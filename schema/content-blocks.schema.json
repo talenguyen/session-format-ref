@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Permissive: unknown fields allowed. Unknown discriminator values match no branch; treat as drift.",
+  "oneOf": [
+    {
+      "additionalProperties": true,
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "type": {
+          "const": "text"
+        }
+      },
+      "required": [
+        "text",
+        "type"
+      ],
+      "title": "text",
+      "type": "object"
+    },
+    {
+      "additionalProperties": true,
+      "properties": {
+        "signature": {
+          "type": "string"
+        },
+        "thinking": {
+          "type": "string"
+        },
+        "type": {
+          "const": "thinking"
+        }
+      },
+      "required": [
+        "thinking",
+        "type"
+      ],
+      "title": "thinking",
+      "type": "object"
+    },
+    {
+      "additionalProperties": true,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "input": {
+          "type": "object"
+        },
+        "name": {
+          "type": "string"
+        },
+        "type": {
+          "const": "tool_use"
+        }
+      },
+      "required": [
+        "id",
+        "input",
+        "name",
+        "type"
+      ],
+      "title": "tool_use",
+      "type": "object"
+    },
+    {
+      "additionalProperties": true,
+      "properties": {
+        "content": {},
+        "is_error": {
+          "type": "boolean"
+        },
+        "tool_use_id": {
+          "type": "string"
+        },
+        "type": {
+          "const": "tool_result"
+        }
+      },
+      "required": [
+        "tool_use_id",
+        "type"
+      ],
+      "title": "tool_result",
+      "type": "object"
+    },
+    {
+      "additionalProperties": true,
+      "properties": {
+        "source": {
+          "type": "object"
+        },
+        "type": {
+          "const": "image"
+        }
+      },
+      "required": [
+        "source",
+        "type"
+      ],
+      "title": "image",
+      "type": "object"
+    }
+  ],
+  "title": "Claude Code session record: content-block"
+}

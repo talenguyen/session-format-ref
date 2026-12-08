@@ -1,0 +1,244 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Permissive: unknown fields allowed. Unknown discriminator values match no branch; treat as drift.",
+  "oneOf": [
+    {
+      "additionalProperties": true,
+      "properties": {
+        "addedLines": {
+          "type": "array"
+        },
+        "addedNames": {
+          "type": "array"
+        },
+        "removedNames": {
+          "type": "array"
+        },
+        "type": {
+          "const": "deferred_tools_delta"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "title": "deferred_tools_delta",
+      "type": "object"
+    },
+    {
+      "additionalProperties": true,
+      "properties": {
+        "content": {
+          "type": "string"
+        },
+        "isInitial": {
+          "type": "boolean"
+        },
+        "skillCount": {
+          "type": "integer"
+        },
+        "type": {
+          "const": "skill_listing"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "title": "skill_listing",
+      "type": "object"
+    },
+    {
+      "additionalProperties": true,
+      "properties": {
+        "command": {
+          "type": "string"
+        },
+        "content": {
+          "type": "string"
+        },
+        "durationMs": {
+          "type": "integer"
+        },
+        "exitCode": {
+          "type": "integer"
+        },
+        "hookEvent": {
+          "type": "string"
+        },
+        "hookName": {
+          "type": "string"
+        },
+        "stderr": {
+          "type": "string"
+        },
+        "stdout": {
+          "type": "string"
+        },
+        "toolUseID": {
+          "type": "string"
+        },
+        "type": {
+          "const": "hook_success"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "title": "hook_success",
+      "type": "object"
+    },
+    {
+      "additionalProperties": true,
+      "properties": {
+        "content": {
+          "type": "array"
+        },
+        "hookEvent": {
+          "type": "string"
+        },
+        "hookName": {
+          "type": "string"
+        },
+        "toolUseID": {
+          "type": "string"
+        },
+        "type": {
+          "const": "hook_additional_context"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "title": "hook_additional_context",
+      "type": "object"
+    },
+    {
+      "additionalProperties": true,
+      "properties": {
+        "content": {
+          "type": "string"
+        },
+        "hookEvent": {
+          "type": "string"
+        },
+        "hookName": {
+          "type": "string"
+        },
+        "toolUseID": {
+          "type": "string"
+        },
+        "type": {
+          "const": "hook_system_message"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "title": "hook_system_message",
+      "type": "object"
+    },
+    {
+      "additionalProperties": true,
+      "properties": {
+        "type": {
+          "const": "hook_blocking_error"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "title": "hook_blocking_error",
+      "type": "object"
+    },
+    {
+      "additionalProperties": true,
+      "properties": {
+        "type": {
+          "const": "hook_non_blocking_error"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "title": "hook_non_blocking_error",
+      "type": "object"
+    },
+    {
+      "additionalProperties": true,
+      "properties": {
+        "allowedTools": {
+          "type": "array"
+        },
+        "type": {
+          "const": "command_permissions"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "title": "command_permissions",
+      "type": "object"
+    },
+    {
+      "additionalProperties": true,
+      "properties": {
+        "filename": {
+          "type": "string"
+        },
+        "type": {
+          "const": "opened_file_in_ide"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "title": "opened_file_in_ide",
+      "type": "object"
+    },
+    {
+      "additionalProperties": true,
+      "properties": {
+        "content": {
+          "type": "string"
+        },
+        "displayPath": {
+          "type": "string"
+        },
+        "filename": {
+          "type": "string"
+        },
+        "ideName": {
+          "type": "string"
+        },
+        "lineEnd": {
+          "type": "integer"
+        },
+        "lineStart": {
+          "type": "integer"
+        },
+        "type": {
+          "const": "selected_lines_in_ide"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "title": "selected_lines_in_ide",
+      "type": "object"
+    },
+    {
+      "additionalProperties": true,
+      "properties": {
+        "content": {},
+        "type": {
+          "const": "queued_command"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "title": "queued_command",
+      "type": "object"
+    }
+  ],
+  "title": "Claude Code session record: attachment"
+}
